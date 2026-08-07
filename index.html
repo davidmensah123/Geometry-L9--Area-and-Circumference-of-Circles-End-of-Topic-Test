@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GCSE Mathematics Test - Area and Perimeter of Circles</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- MathJax Configuration -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 6px;
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* Single Straight-Line Question Style stretched across full width */
+        .straight-line-question {
+            white-space: nowrap !important;
+            overflow-x: auto !important;
+            display: block !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
+            padding-bottom: 6px !important;
+        }
+        .straight-line-question *, 
+        .straight-line-question mjx-container, 
+        .straight-line-question mjx-math, 
+        .straight-line-question span {
+            white-space: nowrap !important;
+            display: inline-block !important;
+            vertical-align: middle !important;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between antialiased">
+
+    <header class="bg-slate-900 text-white shadow-md border-b-4 border-indigo-500 py-4 px-6 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center space-x-3">
+                <div class="bg-indigo-600 text-slate-900 p-2 rounded-xl font-bold text-xl flex items-center justify-center shadow-lg">
+                    <i class="fa-solid fa-circle-dot text-lg text-white"></i>
+                </div>
+                <div>
+                    <h1 class="text-md md:text-lg font-extrabold tracking-tight">GCSE Mathematics Test</h1>
+                    <p class="text-xs text-slate-400 font-medium">Topic: Area and Perimeter of Circles</p>
+                </div>
+            </div>
+            
+            <!-- Live Timer Bar -->
+            <div id="live-info-bar" class="flex items-center space-x-4 md:space-x-6">
+                <div id="timer-box" class="flex items-center space-x-2 bg-slate-800 px-4 py-2 rounded-xl border border-slate-700 transition-all duration-300">
+                    <i id="timer-icon" class="fa-regular fa-clock text-indigo-400 text-lg"></i>
+                    <span id="timer-text" class="font-mono font-bold text-sm md:text-lg text-indigo-400">15:00</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto p-4 md:p-6 space-y-6">
+        
+        <!-- Results Diagnostic Suite (Appears after test submission) -->
+        <section id="results-screen" class="hidden space-y-6">
+            <!-- Diagnostic Report Certificate -->
+            <div class="bg-slate-900 rounded-3xl text-white shadow-xl border border-slate-800 overflow-hidden relative">
+                <div class="absolute -right-12 -top-12 text-slate-800 text-9xl opacity-20 pointer-events-none transform rotate-12">
+                    <i class="fa-solid fa-award"></i>
+                </div>
+                
+                <div class="p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center relative z-10">
+                    <!-- Score Display -->
+                    <div class="lg:col-span-4 flex flex-col items-center justify-center text-center">
+                        <div class="relative w-36 h-36 flex items-center justify-center bg-slate-800 rounded-full border-4 border-indigo-500 shadow-inner">
+                            <div class="text-center">
+                                <span id="final-marks-display" class="text-3xl md:text-4xl font-black text-indigo-400">0/10</span>
+                                <p class="text-[9px] font-bold text-slate-400 uppercase tracking-widest mt-0.5">Marks Scored</p>
+                                <span id="final-percentage-display" class="text-[10px] font-bold text-white bg-slate-700 px-2 py-0.5 rounded-full mt-1.5 inline-block">0%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Grade Outcome -->
+                    <div class="lg:col-span-5 space-y-2 text-center lg:text-left">
+                        <span class="text-[10px] font-extrabold tracking-widest text-indigo-400 uppercase">Assessment Completed</span>
+                        <h2 class="text-xl md:text-2xl font-black text-white">Your Certificate of Outcome</h2>
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 mt-1">
+                            <div id="grade-badge" class="px-5 py-1.5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-black text-xl rounded-xl shadow-md border border-indigo-500 flex items-center justify-center min-w-[100px] tracking-wide">
+                                GRADE U
+                            </div>
+                            <div class="text-xs text-slate-300 text-center sm:text-left">
+                                <p class="text-[10px] text-slate-400">Date: <span id="cert-exam-date">---</span></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Diagnostics Metrics -->
+                    <div class="lg:col-span-3 bg-slate-800/80 p-4 rounded-xl border border-slate-700/60 space-y-2.5">
+                        <h4 class="text-[10px] font-extrabold text-slate-400 tracking-wider uppercase">Exam Statistics</h4>
+                        <div class="grid grid-cols-2 gap-2 text-[10px] font-bold">
+                            <div class="bg-slate-900/60 p-2 rounded-lg border border-slate-700/30">
+                                <span class="text-slate-400 block mb-0.5">Correct Qs</span>
+                                <span id="stat-correct-count" class="font-extrabold text-indigo-400 text-xs">0 / 10</span>
+                            </div>
+                            <div class="bg-slate-900/60 p-2 rounded-lg border border-slate-700/30">
+                                <span class="text-slate-400 block mb-0.5">Time Taken</span>
+                                <span id="stat-time-taken" class="font-extrabold text-amber-400 text-xs">0m 0s</span>
+                            </div>
+                            <div class="bg-slate-900/60 p-2 rounded-lg border border-slate-700/30">
+                                <span class="text-slate-400 block mb-0.5">Non-Calculator</span>
+                                <span id="stat-sub-noncalc" class="font-extrabold text-white text-xs">0%</span>
+                            </div>
+                            <div class="bg-slate-900/60 p-2 rounded-lg border border-slate-700/30">
+                                <span class="text-slate-400 block mb-0.5">Calculator</span>
+                                <span id="stat-sub-calc" class="font-extrabold text-white text-xs">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Examiner's Diagnostic Report Section -->
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="bg-slate-50 px-5 py-4 border-b border-slate-200 flex justify-between items-center">
+                    <div class="flex items-center gap-2">
+                        <span class="text-slate-500"><i class="fa-solid fa-pen-nib text-sm"></i></span>
+                        <h3 class="font-black text-slate-800 uppercase tracking-tight text-xs">GCSE Examiner's Diagnostic Analysis</h3>
+                    </div>
+                    <span class="text-[9px] bg-slate-200 text-slate-600 px-2.5 py-1 rounded font-extrabold uppercase">Feedback Report</span>
+                </div>
+                
+                <div class="p-6 space-y-6">
+                    <div class="border-l-4 border-indigo-500 pl-4 py-0.5">
+                        <h4 class="font-extrabold text-slate-800 text-sm">Examiner's Assessment Summary</h4>
+                        <p id="examiner-summary-text" class="text-slate-600 text-xs leading-relaxed mt-1">
+                            <!-- Dynamic summary text -->
+                        </p>
+                    </div>
+
+                    <!-- Strengths and Weaknesses -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-emerald-50 rounded-2xl p-4 border border-emerald-100">
+                            <h4 class="font-black text-emerald-800 text-xs flex items-center gap-2 uppercase tracking-wide">
+                                <span class="bg-emerald-100 text-emerald-600 p-1 rounded-md text-[10px]"><i class="fa-solid fa-circle-check"></i></span>
+                                Core Strengths Identified
+                            </h4>
+                            <ul id="examiner-strengths-list" class="mt-3 text-xs space-y-2 text-slate-700 list-disc pl-4 font-medium">
+                                <!-- Dynamic strengths list -->
+                            </ul>
+                        </div>
+
+                        <div class="bg-amber-50 rounded-2xl p-4 border border-amber-100">
+                            <h4 class="font-black text-amber-800 text-xs flex items-center gap-2 uppercase tracking-wide">
+                                <span class="bg-amber-100 text-amber-600 p-1 rounded-md text-[10px]"><i class="fa-solid fa-circle-exclamation"></i></span>
+                                Targets for Improvement
+                            </h4>
+                            <ul id="examiner-improvements-list" class="mt-3 text-xs space-y-2 text-slate-700 list-disc pl-4 font-medium">
+                                <!-- Dynamic improvement list -->
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Restart Test Button -->
+                    <div class="bg-slate-900 text-white rounded-2xl p-4 border border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-3">
+                        <div>
+                            <h4 class="font-bold text-xs text-indigo-400">Aiming for Grade 9 Mastery?</h4>
+                            <p class="text-[10px] text-slate-300 mt-0.5">Retake this assessment to consolidate exact circle areas, circumferences, wheel revolutions, compound track perimeters, and concentric ring regions.</p>
+                        </div>
+                        <button id="retake-test-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs px-4 py-2.5 rounded-xl transition duration-200 whitespace-nowrap">
+                            <i class="fa-solid fa-rotate-right mr-1"></i> Retake Examination
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            
+            <!-- LEFT COLUMN: Navigation Map & Reference Sidebar -->
+            <aside class="lg:col-span-4 space-y-6 flex flex-col lg:sticky lg:top-24 h-fit">
+                
+                <!-- Exam Navigator Card -->
+                <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <span class="text-xs font-black text-slate-700 uppercase tracking-wider">Scroll Navigation Map</span>
+                        <span id="answered-badge" class="bg-indigo-50 text-indigo-700 text-xs px-2.5 py-1 rounded-full font-extrabold">0 / 10 Done</span>
+                    </div>
+
+                    <!-- Progress bar -->
+                    <div class="w-full bg-slate-100 rounded-full h-2">
+                        <div id="exam-progress-bar" class="bg-indigo-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+
+                    <!-- Question Grid Map -->
+                    <div class="grid grid-cols-5 gap-2" id="navigator-grid">
+                        <!-- Populated dynamically by JS -->
+                    </div>
+
+                    <!-- Navigator Legend -->
+                    <div class="pt-2 border-t border-slate-100 flex flex-wrap gap-y-2 justify-between text-[10px] text-slate-500 font-bold">
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-slate-100 border border-slate-300 inline-block"></span> Unseen</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-amber-400 inline-block"></span> Flagged</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-indigo-600 inline-block"></span> Complete</span>
+                    </div>
+                </section>
+
+                <!-- Grade Boundaries Info Box -->
+                <section class="border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-sm">
+                    <button id="toggle-boundaries-btn" class="w-full bg-slate-50 px-4 py-3 text-left font-black text-slate-700 flex justify-between items-center hover:bg-slate-100 transition">
+                        <span class="text-xs uppercase tracking-wider"><i class="fa-solid fa-circle-info mr-2 text-indigo-600"></i>Official Grade Boundaries</span>
+                        <i id="boundaries-icon" class="fa-solid fa-chevron-down text-slate-500 text-xs transition-transform duration-200"></i>
+                    </button>
+                    <div id="boundaries-table" class="hidden p-4 bg-slate-50 grid grid-cols-5 gap-1.5 text-center text-[10px] font-bold border-t border-slate-100">
+                        <div class="p-1.5 bg-white border border-slate-200 rounded text-slate-800">&lt;15%<br><span class="text-xs font-black text-red-600">U</span></div>
+                        <div class="p-1.5 bg-white border border-slate-200 rounded text-slate-800">15-20%<br><span class="text-xs font-black text-orange-600">1</span></div>
+                        <div class="p-1.5 bg-white border border-slate-200 rounded text-slate-800">20-30%<br><span class="text-xs font-black text-amber-600">2</span></div>
+                        <div class="p-1.5 bg-white border border-slate-200 rounded text-slate-800">30-40%<br><span class="text-xs font-black text-yellow-600">3</span></div>
+                        <div class="p-1.5 bg-white border border-slate-200 rounded text-slate-800">40-50%<br><span class="text-xs font-black text-green-500">4</span></div>
+                        <div class="p-1.5 bg-white border border-slate-200 rounded text-slate-800">50-55%<br><span class="text-xs font-black text-emerald-600">5</span></div>
+                        <div class="p-1.5 bg-white border border-slate-200 rounded text-slate-800">55-65%<br><span class="text-xs font-black text-teal-600">6</span></div>
+                        <div class="p-1.5 bg-white border border-slate-200 rounded text-slate-800">65-75%<br><span class="text-xs font-black text-blue-600">7</span></div>
+                        <div class="p-1.5 bg-white border border-slate-200 rounded text-slate-800">75-80%<br><span class="text-xs font-black text-indigo-600">8</span></div>
+                        <div class="p-1.5 bg-white border border-slate-200 rounded text-slate-800">&gt;80%<br><span class="text-xs font-black text-purple-700">9</span></div>
+                    </div>
+                </section>
+
+                <!-- Circle Formulae Reference Cheat Sheet -->
+                <section class="bg-slate-900 text-slate-300 rounded-2xl p-5 border border-slate-800 space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                        <h4 class="font-extrabold text-white text-xs uppercase tracking-wider flex items-center gap-2">
+                            <i class="fa-solid fa-book-bookmark text-indigo-400"></i>
+                            Circle Formulae Quick Reference
+                        </h4>
+                        <span class="text-[9px] bg-indigo-500/20 text-indigo-300 font-extrabold px-2 py-0.5 rounded-md border border-indigo-500/30">Formulae</span>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="bg-slate-800/90 rounded-xl p-3 border border-slate-700/80 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-white text-xs flex items-center gap-1.5">
+                                    <i class="fa-solid fa-1 text-indigo-400 text-xs"></i> Circle Area & Circumference
+                                </span>
+                            </div>
+                            <div class="text-[10px] text-slate-400 space-y-1 leading-tight">
+                                <p><strong>Area:</strong> \(A = \pi r^2\).</p>
+                                <p><strong>Circumference:</strong> \(C = 2\pi r = \pi d\).</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-800/90 rounded-xl p-3 border border-slate-700/80 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-white text-xs flex items-center gap-1.5">
+                                    <i class="fa-solid fa-2 text-sky-400 text-xs"></i> Semicircles & Quadrants
+                                </span>
+                            </div>
+                            <div class="text-[10px] text-slate-400 space-y-1 leading-tight">
+                                <p><strong>Semicircle Area:</strong> \(\frac{1}{2}\pi r^2\).</p>
+                                <p><strong>Semicircle Perimeter:</strong> \(\pi r + 2r\).</p>
+                                <p><strong>Quadrant Area:</strong> \(\frac{1}{4}\pi r^2\).</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-800/90 rounded-xl p-3 border border-slate-700/80 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-white text-xs flex items-center gap-1.5">
+                                    <i class="fa-solid fa-3 text-amber-400 text-xs"></i> Concentric Rings & Revolutions
+                                </span>
+                            </div>
+                            <div class="text-[10px] text-slate-400 space-y-1 leading-tight">
+                                <p><strong>Annulus Ring Area:</strong> \(\pi(R^2 - r^2)\).</p>
+                                <p><strong>Wheel Revolutions:</strong> \(\frac{\text{Total Distance}}{\text{Circumference (\pi d)}}\).</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </aside>
+
+            <!-- RIGHT COLUMN: Questions and Action Banner -->
+            <article class="lg:col-span-8 space-y-6">
+                
+                <!-- Dynamic Questions Container -->
+                <div id="questions-list-container" class="space-y-6">
+                    <!-- Loaded dynamically via JS -->
+                </div>
+
+                <!-- Test Finalization Area -->
+                <div id="submit-action-banner" class="flex flex-col sm:flex-row justify-between items-center gap-4 bg-slate-100 p-6 rounded-2xl border border-slate-200">
+                    <div>
+                        <h4 class="font-black text-slate-800 text-sm">Finished checking all questions?</h4>
+                        <p class="text-[11px] text-slate-500 mt-0.5">Double check flagged or skipped questions using the map on the left before submitting.</p>
+                    </div>
+                    <button id="submit-exam-btn" class="w-full sm:w-auto px-8 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs rounded-xl transition flex items-center justify-center gap-2 shadow-md shadow-indigo-600/15">
+                        <i class="fa-solid fa-paper-plane"></i> Finalize Paper & Grade
+                    </button>
+                </div>
+            </article>
+
+        </div>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-6 border-t border-slate-800 text-center text-[10px]">
+        <div class="max-w-7xl mx-auto px-4 space-y-2 font-medium">
+            <p>&copy; STEMATRIX EDUCATION</p>
+        </div>
+    </footer>
+
+    <!-- Custom Confirmation Modal -->
+    <div id="confirmation-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl p-5 border border-slate-200 transform transition-all duration-300 ease-out space-y-4" id="modal-content">
+            <div class="flex items-center space-x-3 text-amber-500">
+                <span class="text-2xl"><i class="fa-solid fa-circle-exclamation"></i></span>
+                <h3 id="modal-title" class="text-sm font-black text-slate-900">Confirm Submission</h3>
+            </div>
+            <p id="modal-message" class="text-xs text-slate-600 leading-relaxed">
+                Are you sure you want to finalize your exam? Your responses will be marked immediately according to official GCSE grade boundaries.
+            </p>
+            <div class="flex justify-end space-x-2 pt-1">
+                <button id="modal-cancel-btn" class="px-3 py-2 text-slate-500 font-bold hover:bg-slate-100 rounded-lg text-xs transition">Cancel</button>
+                <button id="modal-confirm-btn" class="px-4 py-2 bg-indigo-600 text-white font-extrabold hover:bg-indigo-700 rounded-lg text-xs transition shadow-md shadow-indigo-600/10">Submit Paper</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // High-Precision SVG Grid Diagrams focused ONLY on Area and Perimeter of Circles
+        const svgDiagrams = {
+            q1: `<svg viewBox="0 0 320 200" class="w-full max-w-md mx-auto rounded-xl bg-slate-900 p-2 border border-slate-800 shadow-inner">
+                <!-- Circle with Circumference C = 12 pi cm -->
+                <circle cx="160" cy="100" r="70" fill="#6366f1" fill-opacity="0.25" stroke="#6366f1" stroke-width="2.5"/>
+                <circle cx="160" cy="100" r="3.5" fill="#f43f5e"/>
+                <text x="156" y="118" fill="#cbd5e1" font-size="10" font-weight="bold">O</text>
+                
+                <!-- Radius indication line -->
+                <line x1="160" y1="100" x2="230" y2="100" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4,3"/>
+                <text x="185" y="93" fill="#38bdf8" font-size="10" font-weight="bold">r = ?</text>
+                
+                <text x="105" y="45" fill="#f59e0b" font-size="11" font-weight="black">Circumference C = 12π cm</text>
+                <text x="125" y="165" fill="#ffffff" font-size="11" font-weight="bold">Exact Area = ?</text>
+            </svg>`,
+
+            q2: `<svg viewBox="0 0 320 200" class="w-full max-w-md mx-auto rounded-xl bg-slate-900 p-2 border border-slate-800 shadow-inner">
+                <!-- Semicircle radius = 7 cm, diameter = 14 cm -->
+                <path d="M 80 140 A 80 80 0 0 1 240 140 Z" fill="#10b981" fill-opacity="0.35" stroke="#10b981" stroke-width="2.5"/>
+                
+                <!-- Diameter line -->
+                <line x1="80" y1="140" x2="240" y2="140" stroke="#34d399" stroke-width="2.5"/>
+                
+                <!-- Center O -->
+                <circle cx="160" cy="140" r="3.5" fill="#f43f5e"/>
+                <text x="156" y="158" fill="#cbd5e1" font-size="10" font-weight="bold">O</text>
+                
+                <!-- Radius indication -->
+                <line x1="160" y1="140" x2="240" y2="140" stroke="#f59e0b" stroke-width="1.5"/>
+                <text x="185" y="132" fill="#f59e0b" font-size="10" font-weight="bold">r = 7 cm</text>
+
+                <!-- Curved arc highlight -->
+                <text x="125" y="52" fill="#ffffff" font-size="11" font-weight="black">Semicircle Perimeter = ?</text>
+            </svg>`,
+
+            q3: `<svg viewBox="0 0 320 200" class="w-full max-w-md mx-auto rounded-xl bg-slate-900 p-2 border border-slate-800 shadow-inner">
+                <!-- Square side = 12 cm, with inscribed circle -->
+                <rect x="90" y="30" width="140" height="140" fill="#6366f1" fill-opacity="0.3" stroke="#818cf8" stroke-width="2"/>
+                
+                <!-- Inscribed Circle center (160, 100), r = 70 -->
+                <circle cx="160" cy="100" r="70" fill="#0f172a" stroke="#f43f5e" stroke-width="2.5"/>
+                
+                <!-- Shaded region corners text -->
+                <text x="96" y="48" fill="#fbbf24" font-size="9" font-weight="bold">Shaded</text>
+                <text x="195" y="48" fill="#fbbf24" font-size="9" font-weight="bold">Shaded</text>
+                <text x="96" y="162" fill="#fbbf24" font-size="9" font-weight="bold">Shaded</text>
+                <text x="195" y="162" fill="#fbbf24" font-size="9" font-weight="bold">Shaded</text>
+
+                <!-- Dimension 12 cm for square -->
+                <line x1="90" y1="180" x2="230" y2="180" stroke="#94a3b8" stroke-width="1.5"/>
+                <text x="142" y="194" fill="#cbd5e1" font-size="10" font-weight="bold">12 cm</text>
+            </svg>`,
+
+            q4: `<svg viewBox="0 0 320 200" class="w-full max-w-md mx-auto rounded-xl bg-slate-900 p-2 border border-slate-800 shadow-inner">
+                <!-- Rolling Wheel Diagram -->
+                <!-- Road line -->
+                <line x1="30" y1="150" x2="290" y2="150" stroke="#94a3b8" stroke-width="3"/>
+                
+                <!-- Rolling wheel -->
+                <circle cx="100" cy="100" r="50" fill="#38bdf8" fill-opacity="0.3" stroke="#38bdf8" stroke-width="2.5"/>
+                <circle cx="100" cy="100" r="4" fill="#f43f5e"/>
+                
+                <!-- Diameter marker -->
+                <line x1="100" y1="50" x2="100" y2="150" stroke="#fbbf24" stroke-width="2"/>
+                <text x="108" y="105" fill="#fbbf24" font-size="10" font-weight="extrabold">d = 70 cm</text>
+                
+                <!-- Motion arrow -->
+                <path d="M 170 100 L 250 100" stroke="#10b981" stroke-width="2.5" stroke-dasharray="4,2"/>
+                <polygon points="250,95 260,100 250,105" fill="#10b981"/>
+                
+                <text x="160" y="85" fill="#cbd5e1" font-size="10" font-weight="bold">Total Distance = 1.1 km</text>
+                <text x="165" y="130" fill="#ffffff" font-size="10" font-weight="black">Revolutions = ?</text>
+            </svg>`,
+
+            q5: `<svg viewBox="0 0 320 200" class="w-full max-w-md mx-auto rounded-xl bg-slate-900 p-2 border border-slate-800 shadow-inner">
+                <!-- Concentric Circles (Ring / Annulus) -->
+                <circle cx="160" cy="100" r="80" fill="#a855f7" fill-opacity="0.4" stroke="#a855f7" stroke-width="2"/>
+                <circle cx="160" cy="100" r="50" fill="#0f172a" stroke="#cbd5e1" stroke-width="2"/>
+                
+                <!-- Center point -->
+                <circle cx="160" cy="100" r="3" fill="#f43f5e"/>
+                
+                <!-- Inner Radius r = 5 cm -->
+                <line x1="160" y1="100" x2="210" y2="100" stroke="#f59e0b" stroke-width="1.5"/>
+                <text x="172" y="94" fill="#f59e0b" font-size="9" font-weight="bold">r = 5 cm</text>
+                
+                <!-- Outer Radius R = 8 cm -->
+                <line x1="160" y1="100" x2="104" y2="44" stroke="#38bdf8" stroke-width="1.5"/>
+                <text x="110" y="68" fill="#38bdf8" font-size="9" font-weight="bold">R = 8 cm</text>
+
+                <text x="125" y="165" fill="#ffffff" font-size="10" font-weight="bold">Shaded Ring Area = ?</text>
+            </svg>`,
+
+            q6: `<svg viewBox="0 0 320 200" class="w-full max-w-md mx-auto rounded-xl bg-slate-900 p-2 border border-slate-800 shadow-inner">
+                <!-- Central Square 10cm x 10cm with 4 Semicircles on outer edges -->
+                <!-- Square (120,60) to (200,140) -> side = 80px -->
+                <!-- Top semicircle -->
+                <path d="M 120 60 A 40 40 0 0 1 200 60 Z" fill="#ec4899" fill-opacity="0.3" stroke="#ec4899" stroke-width="2"/>
+                <!-- Bottom semicircle -->
+                <path d="M 200 140 A 40 40 0 0 1 120 140 Z" fill="#ec4899" fill-opacity="0.3" stroke="#ec4899" stroke-width="2"/>
+                <!-- Left semicircle -->
+                <path d="M 120 140 A 40 40 0 0 1 120 60 Z" fill="#ec4899" fill-opacity="0.3" stroke="#ec4899" stroke-width="2"/>
+                <!-- Right semicircle -->
+                <path d="M 200 60 A 40 40 0 0 1 200 140 Z" fill="#ec4899" fill-opacity="0.3" stroke="#ec4899" stroke-width="2"/>
+                
+                <!-- Central square outline dashed -->
+                <rect x="120" y="60" width="80" height="80" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3,3"/>
+                
+                <!-- Side length label -->
+                <text x="142" y="105" fill="#fbbf24" font-size="10" font-weight="extrabold">10 cm</text>
+                <text x="105" y="185" fill="#ffffff" font-size="10" font-weight="bold">Total Outer Perimeter = ?</text>
+            </svg>`,
+
+            q7: `<svg viewBox="0 0 320 200" class="w-full max-w-md mx-auto rounded-xl bg-slate-900 p-2 border border-slate-800 shadow-inner">
+                <!-- Running Track: Rectangle 100m x 50m with two semicircular ends -->
+                <path d="M 110 60 L 210 60 A 40 40 0 0 1 210 140 L 110 140 A 40 40 0 0 1 110 60 Z" fill="#6366f1" fill-opacity="0.25" stroke="#818cf8" stroke-width="2.5"/>
+                
+                <!-- Rectangular boundary inner dashed line -->
+                <line x1="110" y1="60" x2="110" y2="140" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <line x1="210" y1="60" x2="210" y2="140" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+                <!-- Dimensions -->
+                <line x1="110" y1="45" x2="210" y2="45" stroke="#38bdf8" stroke-width="1.5"/>
+                <text x="145" y="38" fill="#38bdf8" font-size="10" font-weight="bold">100 m</text>
+
+                <line x1="210" y1="60" x2="210" y2="140" stroke="#f59e0b" stroke-width="1.5"/>
+                <text x="215" y="104" fill="#f59e0b" font-size="10" font-weight="bold">d = 50 m</text>
+
+                <text x="100" y="170" fill="#ffffff" font-size="10" font-weight="bold">Total Track Perimeter = ?</text>
+            </svg>`,
+
+            q8: `<svg viewBox="0 0 320 200" class="w-full max-w-md mx-auto rounded-xl bg-slate-900 p-2 border border-slate-800 shadow-inner">
+                <!-- Rectangle 20cm x 14cm with 4 corner quadrants of radius 7cm removed -->
+                <!-- Main body rounded shape -->
+                <path d="M 110 40 L 210 40 A 40 40 0 0 1 250 80 L 250 120 A 40 40 0 0 1 210 160 L 110 160 A 40 40 0 0 1 70 120 L 70 80 A 40 40 0 0 1 110 40 Z" fill="#10b981" fill-opacity="0.35" stroke="#34d399" stroke-width="2.5"/>
+
+                <!-- Dashed full rectangle bounding box -->
+                <rect x="70" y="40" width="180" height="120" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3,3"/>
+
+                <!-- Dimensions -->
+                <text x="145" y="32" fill="#cbd5e1" font-size="10" font-weight="bold">20 cm</text>
+                <text x="255" y="105" fill="#cbd5e1" font-size="10" font-weight="bold">14 cm</text>
+                
+                <!-- Corner Radius marker -->
+                <text x="75" y="60" fill="#fbbf24" font-size="9" font-weight="bold">r = 7cm</text>
+                <text x="115" y="105" fill="#ffffff" font-size="10" font-weight="black">Remaining Area = ?</text>
+            </svg>`,
+
+            q9: `<svg viewBox="0 0 320 200" class="w-full max-w-md mx-auto rounded-xl bg-slate-900 p-2 border border-slate-800 shadow-inner">
+                <!-- Semicircle enclosed inside 16cm x 8cm rectangle -->
+                <rect x="80" y="50" width="160" height="80" fill="#1e293b" stroke="#818cf8" stroke-width="2"/>
+
+                <!-- Semicircle on base -->
+                <path d="M 80 130 A 80 80 0 0 1 240 130 Z" fill="#f43f5e" fill-opacity="0.4" stroke="#f43f5e" stroke-width="2"/>
+
+                <!-- Highlight unshaded top corners -->
+                <text x="90" y="70" fill="#fbbf24" font-size="9" font-weight="bold">Unshaded</text>
+                <text x="185" y="70" fill="#fbbf24" font-size="9" font-weight="bold">Unshaded</text>
+
+                <!-- Dimensions -->
+                <text x="145" y="150" fill="#cbd5e1" font-size="10" font-weight="bold">16 cm</text>
+                <text x="245" y="95" fill="#cbd5e1" font-size="10" font-weight="bold">8 cm</text>
+            </svg>`,
+
+            q10: `<svg viewBox="0 0 320 200" class="w-full max-w-md mx-auto rounded-xl bg-slate-900 p-2 border border-slate-800 shadow-inner">
+                <!-- Circle A (small) vs Circle B (large) -->
+                <!-- Circle A -->
+                <circle cx="90" cy="100" r="30" fill="#6366f1" fill-opacity="0.35" stroke="#818cf8" stroke-width="2"/>
+                <text x="70" y="104" fill="#ffffff" font-size="10" font-weight="black">Circle A</text>
+                <text x="75" y="148" fill="#a5b4fc" font-size="9" font-weight="bold">C_A = C</text>
+
+                <!-- Circle B -->
+                <circle cx="220" cy="100" r="65" fill="#38bdf8" fill-opacity="0.35" stroke="#38bdf8" stroke-width="2"/>
+                <text x="200" y="104" fill="#ffffff" font-size="10" font-weight="black">Circle B</text>
+                <text x="200" y="180" fill="#93c5fd" font-size="9" font-weight="bold">C_B = 3C</text>
+
+                <text x="80" y="30" fill="#fbbf24" font-size="10" font-weight="extrabold">Ratio Area A : Area B = ?</text>
+            </svg>`
+        };
+
+        const questions = [
+            {
+                id: 1,
+                topic: "Area of a Circle given Circumference",
+                calculator: false,
+                tag: "Non-Calculator",
+                marks: 1,
+                text: "A circle has a circumference of \\(12\\pi\\text{ cm}\\). Calculate the exact area of the circle in terms of \\(\\pi\\).",
+                svgKey: "q1",
+                rawOptions: [
+                    { val: "\\(36\\pi\\text{ cm}^2\\)", isCorrect: true },
+                    { val: "\\(12\\pi\\text{ cm}^2\\)", isCorrect: false },
+                    { val: "\\(144\\pi\\text{ cm}^2\\)", isCorrect: false },
+                    { val: "\\(18\\pi\\text{ cm}^2\\)", isCorrect: false }
+                ],
+                tip: "1. Formula for Circumference: \\(C = 2\\pi r\\).<br>2. Set \\(2\\pi r = 12\\pi \\implies r = 6\\text{ cm}\\).<br>3. Formula for Area: \\(A = \\pi r^2 = \\pi (6^2) = 36\\pi\\text{ cm}^2\\)."
+            },
+            {
+                id: 2,
+                topic: "Perimeter of a Semicircle",
+                calculator: false,
+                tag: "Non-Calculator",
+                marks: 1,
+                text: "A semicircle has a radius of \\(7\\text{ cm}\\). Find the total perimeter of the semicircle in terms of \\(\\pi\\).",
+                svgKey: "q2",
+                rawOptions: [
+                    { val: "\\((7\\pi + 14)\\text{ cm}\\)", isCorrect: true },
+                    { val: "\\(7\\pi\\text{ cm}\\)", isCorrect: false },
+                    { val: "\\((14\\pi + 14)\\text{ cm}\\)", isCorrect: false },
+                    { val: "\\(14\\pi\\text{ cm}\\)", isCorrect: false }
+                ],
+                tip: "1. Total perimeter of a semicircle = Curved arc length + Straight diameter.<br>2. Curved arc length = \\(\\frac{1}{2} \\times 2\\pi r = \\pi r = 7\\pi\\text{ cm}\\).<br>3. Diameter = \\(2r = 2 \\times 7 = 14\\text{ cm}\\).<br>4. Total Perimeter = \\(7\\pi + 14\\text{ cm}\\)."
+            },
+            {
+                id: 3,
+                topic: "Shaded Region Between Square and Inscribed Circle",
+                calculator: true,
+                tag: "Calculator Allowed",
+                marks: 1,
+                text: "A square has a side length of \\(12\\text{ cm}\\). A circle is inscribed perfectly inside the square. Calculate the area of the shaded region outside the circle to \\(1\\text{ decimal place}\\).",
+                svgKey: "q3",
+                rawOptions: [
+                    { val: "\\(30.9\\text{ cm}^2\\)", isCorrect: true },
+                    { val: "\\(30.8\\text{ cm}^2\\)", isCorrect: false },
+                    { val: "\\(22.1\\text{ cm}^2\\)", isCorrect: false },
+                    { val: "\\(41.1\\text{ cm}^2\\)", isCorrect: false }
+                ],
+                tip: "1. Area of square = \\(12 \\times 12 = 144\\text{ cm}^2\\).<br>2. Inscribed circle diameter = \\(12\\text{ cm} \\implies r = 6\\text{ cm}\\).<br>3. Area of circle = \\(\\pi \\times 6^2 = 36\\pi \\approx 113.097\\text{ cm}^2\\).<br>4. Shaded Area = \\(144 - 113.097 = 30.903 \\approx 30.9\\text{ cm}^2\\)."
+            },
+            {
+                id: 4,
+                topic: "Revolutions of a Wheel over Distance",
+                calculator: true,
+                tag: "Calculator Allowed",
+                marks: 1,
+                text: "A circular wheel has a diameter of \\(70\\text{ cm}\\). Calculate the number of complete revolutions the wheel makes when rolling a distance of \\(1.1\\text{ km}\\).",
+                svgKey: "q4",
+                rawOptions: [
+                    { val: "\\(500\\)", isCorrect: true },
+                    { val: "\\(250\\)", isCorrect: false },
+                    { val: "\\(1000\\)", isCorrect: false },
+                    { val: "\\(700\\)", isCorrect: false }
+                ],
+                tip: "1. Convert distance: \\(1.1\\text{ km} = 1100\\text{ m} = 110,000\\text{ cm}\\).<br>2. Circumference per revolution: \\(C = \\pi d = 70\\pi \\approx 219.911\\text{ cm}\\).<br>3. Revolutions = \\(\\frac{110,000}{70\\pi} \\approx 500.2\\). Thus, \\(500\\) complete revolutions."
+            },
+            {
+                id: 5,
+                topic: "Area of a Ring (Annulus)",
+                calculator: false,
+                tag: "Non-Calculator",
+                marks: 1,
+                text: "Two concentric circles have radii \\(R = 8\\text{ cm}\\) and \\(r = 5\\text{ cm}\\). Calculate the exact area of the shaded ring (annulus) between them in terms of \\(\\pi\\).",
+                svgKey: "q5",
+                rawOptions: [
+                    { val: "\\(39\\pi\\text{ cm}^2\\)", isCorrect: true },
+                    { val: "\\(13\\pi\\text{ cm}^2\\)", isCorrect: false },
+                    { val: "\\(89\\pi\\text{ cm}^2\\)", isCorrect: false },
+                    { val: "\\(3\\pi\\text{ cm}^2\\)", isCorrect: false }
+                ],
+                tip: "1. Area of annulus = Outer circle area - Inner circle area = \\(\\pi R^2 - \\pi r^2 = \\pi(R^2 - r^2)\\).<br>2. Substitute \\(R = 8\\) and \\(r = 5\\): \\(\\text{Area} = \\pi(8^2 - 5^2) = \\pi(64 - 25)\\).<br>3. \\(\\text{Area} = 39\\pi\\text{ cm}^2\\)."
+            },
+            {
+                id: 6,
+                topic: "Perimeter of a Flower Compound Shape",
+                calculator: true,
+                tag: "Calculator Allowed",
+                marks: 1,
+                text: "A shape is formed by taking a square of side length \\(10\\text{ cm}\\) and attaching a semicircle to each of its four outer edges. Calculate the total outer perimeter to \\(1\\text{ decimal place}\\).",
+                svgKey: "q6",
+                rawOptions: [
+                    { val: "\\(62.8\\text{ cm}\\)", isCorrect: true },
+                    { val: "\\(102.8\\text{ cm}\\)", isCorrect: false },
+                    { val: "\\(31.4\\text{ cm}\\)", isCorrect: false },
+                    { val: "\\(122.8\\text{ cm}\\)", isCorrect: false }
+                ],
+                tip: "1. The outer perimeter consists of 4 semicircular arcs (2 full circumferences of diameter \\(10\\text{ cm}\\)).<br>2. Total Perimeter = \\(2 \\times (\\pi d) = 2 \\times 10\\pi = 20\\pi\\text{ cm}\\).<br>3. \\(20\\pi \\approx 62.8318 \\approx 62.8\\text{ cm}\\)."
+            },
+            {
+                id: 7,
+                topic: "Perimeter of a Running Track",
+                calculator: true,
+                tag: "Calculator Allowed",
+                marks: 1,
+                text: "A running track consists of a rectangle measuring \\(100\\text{ m} \\times 50\\text{ m}\\) with a semicircle attached to each end. Find the total perimeter of the track to \\(1\\text{ decimal place}\\).",
+                svgKey: "q7",
+                rawOptions: [
+                    { val: "\\(357.1\\text{ m}\\)", isCorrect: true },
+                    { val: "\\(457.1\\text{ m}\\)", isCorrect: false },
+                    { val: "\\(307.1\\text{ m}\\)", isCorrect: false },
+                    { val: "\\(396.3\\text{ m}\\)", isCorrect: false }
+                ],
+                tip: "1. Track boundary consists of two straight sides of \\(100\\text{ m}\\) and two semicircular ends (combining into 1 full circle of diameter \\(d = 50\\text{ m}\\)).<br>2. Circle circumference = \\(\\pi d = 50\\pi \\approx 157.08\\text{ m}\\).<br>3. Total perimeter = \\(2 \\times 100 + 50\\pi = 200 + 157.08 = 357.08 \\approx 357.1\\text{ m}\\)."
+            },
+            {
+                id: 8,
+                topic: "Rectangle with Corner Quadrants Removed",
+                calculator: false,
+                tag: "Non-Calculator",
+                marks: 1,
+                text: "A rectangle measures \\(20\\text{ cm}\\) by \\(14\\text{ cm}\\). Four identical quarter-circles of radius \\(7\\text{ cm}\\) are removed, one from each corner. Calculate the exact remaining area in terms of \\(\\pi\\).",
+                svgKey: "q8",
+                rawOptions: [
+                    { val: "\\((280 - 49\\pi)\\text{ cm}^2\\)", isCorrect: true },
+                    { val: "\\((280 - 14\\pi)\\text{ cm}^2\\)", isCorrect: false },
+                    { val: "\\((280 - 196\\pi)\\text{ cm}^2\\)", isCorrect: false },
+                    { val: "\\((140 - 49\\pi)\\text{ cm}^2\\)", isCorrect: false }
+                ],
+                tip: "1. Area of rectangle = \\(20 \\times 14 = 280\\text{ cm}^2\\).<br>2. Four quarter-circles of radius \\(7\\text{ cm}\\) equal 1 full circle of radius \\(7\\text{ cm}\\).<br>3. Area of full circle = \\(\\pi (7^2) = 49\\pi\\text{ cm}^2\\).<br>4. Remaining Area = \\(280 - 49\\pi\\text{ cm}^2\\)."
+            },
+            {
+                id: 9,
+                topic: "Rectangle Containing a Semicircle",
+                calculator: true,
+                tag: "Calculator Allowed",
+                marks: 1,
+                text: "A semicircle of radius \\(8\\text{ cm}\\) is enclosed inside a rectangle of dimensions \\(16\\text{ cm} \\times 8\\text{ cm}\\). Calculate the unshaded area inside the rectangle to \\(1\\text{ decimal place}\\).",
+                svgKey: "q9",
+                rawOptions: [
+                    { val: "\\(27.5\\text{ cm}^2\\)", isCorrect: true },
+                    { val: "\\(27.4\\text{ cm}^2\\)", isCorrect: false },
+                    { val: "\\(32.5\\text{ cm}^2\\)", isCorrect: false },
+                    { val: "\\(17.5\\text{ cm}^2\\)", isCorrect: false }
+                ],
+                tip: "1. Area of rectangle = \\(16 \\times 8 = 128\\text{ cm}^2\\).<br>2. Area of semicircle = \\(\\frac{1}{2} \\pi r^2 = \\frac{1}{2} \\pi (8^2) = 32\\pi \\approx 100.531\\text{ cm}^2\\).<br>3. Unshaded Area = \\(128 - 100.531 = 27.469 \\approx 27.5\\text{ cm}^2\\)."
+            },
+            {
+                id: 10,
+                topic: "Ratio of Circle Areas from Circumference",
+                calculator: false,
+                tag: "Non-Calculator",
+                marks: 1,
+                text: "Circle \\(A\\) has a circumference of \\(C\\). Circle \\(B\\) has a circumference of \\(3C\\). Find the ratio of \\(\\text{Area of Circle } A : \\text{Area of Circle } B\\) in its simplest form.",
+                svgKey: "q10",
+                rawOptions: [
+                    { val: "\\(1 : 9\\)", isCorrect: true },
+                    { val: "\\(1 : 3\\)", isCorrect: false },
+                    { val: "\\(1 : 6\\)", isCorrect: false },
+                    { val: "\\(1 : 27\\)", isCorrect: false }
+                ],
+                tip: "1. Circumference ratio = \\(1 : 3 \\implies\\) Radius ratio \\(r_A : r_B = 1 : 3\\).<br>2. Area ratio is proportional to radius squared: \\(1^2 : 3^2 = 1 : 9\\)."
+            }
+        ];
+
+        let timerInterval = null;
+        let timeRemaining = 900; // 15 minutes = 900 seconds
+        let hasSubmitted = false;
+        let answers = Array(questions.length).fill(null);
+        let flaggedQuestions = Array(questions.length).fill(false);
+        let examStartTime = null;
+        let examEndTime = null;
+
+        const timerBox = document.getElementById("timer-box");
+        const timerText = document.getElementById("timer-text");
+        const timerIcon = document.getElementById("timer-icon");
+        const answeredBadge = document.getElementById("answered-badge");
+        const examProgressBar = document.getElementById("exam-progress-bar");
+        const navigatorGrid = document.getElementById("navigator-grid");
+        const toggleBoundariesBtn = document.getElementById("toggle-boundaries-btn");
+        const boundariesTable = document.getElementById("boundaries-table");
+        const boundariesIcon = document.getElementById("boundaries-icon");
+        const questionsListContainer = document.getElementById("questions-list-container");
+        const submitActionBanner = document.getElementById("submit-action-banner");
+        const submitExamBtn = document.getElementById("submit-exam-btn");
+        const resultsScreen = document.getElementById("results-screen");
+        const retakeTestBtn = document.getElementById("retake-test-btn");
+        const confirmationModal = document.getElementById("confirmation-modal");
+        const modalCancelBtn = document.getElementById("modal-cancel-btn");
+        const modalConfirmBtn = document.getElementById("modal-confirm-btn");
+
+        function shuffleAndPrepareQuestions() {
+            const keys = ["A", "B", "C", "D"];
+            questions.forEach(q => {
+                let shuffled = [...q.rawOptions];
+                for (let i = shuffled.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+                }
+                q.options = [];
+                shuffled.forEach((opt, idx) => {
+                    const currentKey = keys[idx];
+                    q.options.push({
+                        key: currentKey,
+                        val: opt.val
+                    });
+                    if (opt.isCorrect) {
+                        q.correct = currentKey;
+                    }
+                });
+            });
+        }
+
+        function triggerMathTypeset() {
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                window.MathJax.typesetPromise().catch((err) => console.log("MathJax error:", err));
+            }
+        }
+
+        // Official Grade Boundaries Mapping:
+        function mapPercentageToGrade(pct) {
+            if (pct < 15) return { grade: "U", badgeClass: "from-slate-700 to-slate-800 border-slate-600" };
+            if (pct < 20) return { grade: "1", badgeClass: "from-red-600 to-rose-700 border-red-500" };
+            if (pct < 20) return { grade: "2", badgeClass: "from-orange-600 to-amber-700 border-orange-500" };
+            if (pct < 30) return { grade: "2", badgeClass: "from-amber-600 to-yellow-600 border-amber-500" };
+            if (pct < 40) return { grade: "3", badgeClass: "from-yellow-600 to-lime-600 border-yellow-500" };
+            if (pct < 50) return { grade: "4", badgeClass: "from-emerald-600 to-teal-600 border-emerald-500" };
+            if (pct < 55) return { grade: "5", badgeClass: "from-emerald-700 to-green-700 border-emerald-600" };
+            if (pct < 65) return { grade: "6", badgeClass: "from-teal-600 to-cyan-700 border-teal-500" };
+            if (pct < 75) return { grade: "7", badgeClass: "from-blue-600 to-indigo-700 border-blue-500" };
+            if (pct < 80) return { grade: "8", badgeClass: "from-indigo-600 to-violet-700 border-indigo-500" };
+            return { grade: "9", badgeClass: "from-purple-600 to-fuchsia-700 border-purple-500" };
+        }
+
+        function startCountdown() {
+            if (timerInterval) clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                if (timeRemaining <= 0) {
+                    timeRemaining = 0;
+                    clearInterval(timerInterval);
+                    calculateGradesAndDisplay();
+                }
+
+                const mins = Math.floor(timeRemaining / 60);
+                const secs = timeRemaining % 60;
+                timerText.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+
+                if (timeRemaining <= 60 && !hasSubmitted) {
+                    timerBox.className = "flex items-center space-x-2 bg-red-900/80 border border-red-500 px-4 py-2 rounded-xl transition-all duration-300 animate-pulse";
+                    timerText.className = "font-mono font-bold text-sm md:text-lg text-red-200";
+                    timerIcon.className = "fa-regular fa-clock text-red-300 text-sm md:text-lg";
+                }
+            }, 1000);
+        }
+
+        function initializeNavigator() {
+            navigatorGrid.innerHTML = "";
+            questions.forEach((q, idx) => {
+                const btn = document.createElement("button");
+                btn.id = `nav-btn-${idx}`;
+                btn.type = "button";
+                btn.onclick = () => scrollToQuestion(idx);
+                btn.className = "w-full py-2 rounded-xl font-extrabold text-xs transition-all border flex flex-col items-center justify-center bg-slate-100 border-slate-200 text-slate-700 hover:bg-slate-200";
+                btn.innerHTML = `<span>Q${q.id}</span>`;
+                navigatorGrid.appendChild(btn);
+            });
+            updateNavigatorStyles();
+        }
+
+        function scrollToQuestion(questionIdx) {
+            const card = document.getElementById(`question-card-${questionIdx}`);
+            if (card) {
+                card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        function renderAllQuestions() {
+            questionsListContainer.innerHTML = "";
+            questions.forEach((q, idx) => {
+                const card = document.createElement("div");
+                card.id = `question-card-${idx}`;
+                card.className = "bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden transition-all duration-300";
+
+                const calcBadge = q.calculator 
+                    ? `<span class="bg-blue-50 text-blue-700 border border-blue-200 font-extrabold text-[10px] px-2.5 py-1 rounded-lg flex items-center gap-1"><i class="fa-solid fa-calculator text-[10px]"></i> Calculator</span>`
+                    : `<span class="bg-amber-50 text-amber-700 border border-amber-200 font-extrabold text-[10px] px-2.5 py-1 rounded-lg flex items-center gap-1"><i class="fa-solid fa-ban text-[10px]"></i> Non-Calculator</span>`;
+
+                card.innerHTML = `
+                    <div class="bg-slate-50 px-6 py-4 border-b border-slate-200 flex flex-wrap justify-between items-center gap-2">
+                        <div class="flex items-center space-x-2">
+                            <span class="bg-slate-800 text-white font-black text-xs px-2.5 py-1 rounded-lg">QUESTION ${q.id} OF 10</span>
+                            ${calcBadge}
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <span class="text-xs font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-1 rounded-lg">1 Mark</span>
+                            <button type="button" onclick="toggleFlag(${idx})" class="text-slate-400 hover:text-amber-500 transition-colors flex items-center gap-1.5 text-xs font-bold">
+                                <i class="${flaggedQuestions[idx] ? 'fa-solid text-amber-500' : 'fa-regular'} fa-flag text-xs" id="flag-icon-${idx}"></i> 
+                                <span id="flag-text-${idx}" class="${flaggedQuestions[idx] ? 'text-amber-500' : ''}">${flaggedQuestions[idx] ? 'Flagged' : 'Flag Question'}</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="p-6 md:p-8 space-y-6">
+                        <!-- SVG Diagram Container -->
+                        <div class="my-2">
+                            ${svgDiagrams[q.svgKey] || ''}
+                        </div>
+
+                        <!-- Full-width single straight-line question box -->
+                        <div class="w-full custom-scrollbar overflow-x-auto">
+                            <div class="straight-line-question bg-indigo-50/80 border border-indigo-200/80 p-3.5 px-4 rounded-xl text-indigo-950 font-semibold text-sm md:text-base shadow-xs">
+                                ${q.text}
+                            </div>
+                        </div>
+
+                        <!-- Multiple Choice Options Container -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="options-container-${idx}">
+                            <!-- Populated dynamically -->
+                        </div>
+
+                        <!-- Worked Solution Box (Visible after submission) -->
+                        <div id="worked-solution-${idx}" class="hidden bg-indigo-50/50 rounded-xl p-4 border border-indigo-100/60 flex gap-2.5 text-xs text-slate-700 font-medium">
+                            <span class="text-indigo-600 text-lg"><i class="fa-solid fa-graduation-cap"></i></span>
+                            <div>
+                                <h5 class="font-bold text-indigo-900 uppercase tracking-wide mb-0.5 text-[10px]">Examiner Strategy & Worked Solution:</h5>
+                                <p class="leading-relaxed">${q.tip}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                questionsListContainer.appendChild(card);
+                renderQuestionOptions(idx);
+            });
+
+            updateGlobalProgress();
+            triggerMathTypeset();
+        }
+
+        function renderQuestionOptions(questionIdx) {
+            const container = document.getElementById(`options-container-${questionIdx}`);
+            if (!container) return;
+            container.innerHTML = "";
+
+            const q = questions[questionIdx];
+            const selectedKey = answers[questionIdx];
+
+            q.options.forEach(opt => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.disabled = hasSubmitted;
+
+                let baseClasses = "w-full p-4 rounded-xl border text-left font-medium transition-all flex items-center justify-between group ";
+
+                if (!hasSubmitted) {
+                    if (selectedKey === opt.key) {
+                        baseClasses += "bg-indigo-50 border-indigo-500 ring-2 ring-indigo-500/20 text-indigo-900 font-bold";
+                    } else {
+                        baseClasses += "bg-white border-slate-200 text-slate-700 hover:border-slate-300 hover:bg-slate-50";
+                    }
+                } else {
+                    if (opt.key === q.correct) {
+                        baseClasses += "bg-emerald-50 border-emerald-500 text-emerald-900 font-bold ring-2 ring-emerald-500/20";
+                    } else if (selectedKey === opt.key && selectedKey !== q.correct) {
+                        baseClasses += "bg-rose-50 border-rose-500 text-rose-900 font-bold";
+                    } else {
+                        baseClasses += "bg-slate-50 border-slate-200 text-slate-400 opacity-60";
+                    }
+                }
+
+                btn.className = baseClasses;
+                btn.onclick = () => selectOption(questionIdx, opt.key);
+
+                let badgeClass = "w-7 h-7 rounded-lg flex items-center justify-center font-bold text-xs shrink-0 ";
+                if (!hasSubmitted) {
+                    badgeClass += selectedKey === opt.key ? "bg-indigo-600 text-white" : "bg-slate-100 text-slate-500 group-hover:bg-slate-200";
+                } else {
+                    if (opt.key === q.correct) {
+                        badgeClass += "bg-emerald-500 text-white";
+                    } else if (selectedKey === opt.key && selectedKey !== q.correct) {
+                        badgeClass += "bg-rose-500 text-white";
+                    } else {
+                        badgeClass += "bg-slate-200 text-slate-400";
+                    }
+                }
+
+                btn.innerHTML = `
+                    <div class="flex items-center space-x-3">
+                        <span class="${badgeClass}">${opt.key}</span>
+                        <span class="text-sm md:text-base">${opt.val}</span>
+                    </div>
+                    ${hasSubmitted && opt.key === q.correct ? '<i class="fa-solid fa-circle-check text-emerald-600 text-lg"></i>' : ''}
+                    ${hasSubmitted && selectedKey === opt.key && selectedKey !== q.correct ? '<i class="fa-solid fa-circle-xmark text-rose-500 text-lg"></i>' : ''}
+                `;
+
+                container.appendChild(btn);
+            });
+        }
+
+        function selectOption(questionIdx, key) {
+            if (hasSubmitted) return;
+            answers[questionIdx] = key;
+            renderQuestionOptions(questionIdx);
+            updateNavigatorStyles();
+            updateGlobalProgress();
+            triggerMathTypeset();
+        }
+
+        function toggleFlag(questionIdx) {
+            flaggedQuestions[questionIdx] = !flaggedQuestions[questionIdx];
+            
+            const flagIcon = document.getElementById(`flag-icon-${questionIdx}`);
+            const flagText = document.getElementById(`flag-text-${questionIdx}`);
+
+            if (flaggedQuestions[questionIdx]) {
+                flagIcon.className = "fa-solid fa-flag text-amber-500 text-xs";
+                flagText.className = "text-amber-500";
+                flagText.textContent = "Flagged";
+            } else {
+                flagIcon.className = "fa-regular fa-flag text-xs";
+                flagText.className = "";
+                flagText.textContent = "Flag Question";
+            }
+
+            updateNavigatorStyles();
+        }
+
+        function updateGlobalProgress() {
+            const answeredCount = answers.filter(a => a !== null).length;
+            answeredBadge.textContent = `${answeredCount} / ${questions.length} Done`;
+            const pct = (answeredCount / questions.length) * 100;
+            examProgressBar.style.width = `${pct}%`;
+        }
+
+        function updateNavigatorStyles() {
+            if (hasSubmitted) return;
+            questions.forEach((q, idx) => {
+                const btn = document.getElementById(`nav-btn-${idx}`);
+                if (!btn) return;
+
+                const isAnswered = answers[idx] !== null;
+                const isFlagged = flaggedQuestions[idx];
+
+                let btnClass = "w-full py-2 rounded-xl font-extrabold text-xs transition-all border flex flex-col items-center justify-center ";
+
+                if (isFlagged) {
+                    btnClass += "bg-amber-400 border-amber-500 text-slate-900";
+                } else if (isAnswered) {
+                    btnClass += "bg-indigo-600 border-indigo-700 text-white";
+                } else {
+                    btnClass += "bg-slate-100 border-slate-200 text-slate-700 hover:bg-slate-200";
+                }
+
+                btn.className = btnClass;
+            });
+        }
+
+        function calculateGradesAndDisplay() {
+            clearInterval(timerInterval);
+            examEndTime = new Date();
+            hasSubmitted = true;
+            
+            let totalMarksEarned = 0;
+            let questionsCorrectCount = 0;
+
+            const subtopics = {
+                noncalc: { earned: 0, max: 0 },
+                calc: { earned: 0, max: 0 }
+            };
+
+            questions.forEach((q, idx) => {
+                const ans = answers[idx];
+                const isCorrect = ans === q.correct;
+
+                if (isCorrect) {
+                    totalMarksEarned += 1;
+                    questionsCorrectCount++;
+                }
+
+                if (!q.calculator) {
+                    if (isCorrect) subtopics.noncalc.earned += 1;
+                    subtopics.noncalc.max += 1;
+                } else {
+                    if (isCorrect) subtopics.calc.earned += 1;
+                    subtopics.calc.max += 1;
+                }
+            });
+
+            const totalMaxMarks = questions.length;
+            const percentage = Math.round((totalMarksEarned / totalMaxMarks) * 100);
+            const performanceDetails = mapPercentageToGrade(percentage);
+
+            const timeDiffSecs = Math.round((examEndTime - examStartTime) / 1000);
+            const minutesTaken = Math.floor(timeDiffSecs / 60);
+            const secondsTaken = timeDiffSecs % 60;
+            const timeTakenStr = `${minutesTaken}m ${secondsTaken}s`;
+
+            // Display results details
+            document.getElementById("final-marks-display").textContent = `${totalMarksEarned}/${totalMaxMarks}`;
+            document.getElementById("final-percentage-display").textContent = `${percentage}%`;
+            
+            const gradeBadge = document.getElementById("grade-badge");
+            gradeBadge.textContent = `GRADE ${performanceDetails.grade}`;
+            gradeBadge.className = `px-5 py-1.5 bg-gradient-to-r ${performanceDetails.badgeClass} text-white font-black text-xl rounded-xl shadow-md flex items-center justify-center min-w-[100px] tracking-wide border`;
+
+            document.getElementById("cert-exam-date").textContent = new Date().toLocaleDateString('en-GB', {
+                day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit'
+            });
+
+            document.getElementById("stat-correct-count").textContent = `${questionsCorrectCount} / ${questions.length}`;
+            document.getElementById("stat-time-taken").textContent = timeTakenStr;
+
+            const noncalcPct = subtopics.noncalc.max > 0 ? Math.round((subtopics.noncalc.earned / subtopics.noncalc.max) * 100) : 0;
+            const calcPct = subtopics.calc.max > 0 ? Math.round((subtopics.calc.earned / subtopics.calc.max) * 100) : 0;
+            document.getElementById("stat-sub-noncalc").textContent = `${noncalcPct}%`;
+            document.getElementById("stat-sub-calc").textContent = `${calcPct}%`;
+
+            // Compile qualitative examiner feedback
+            compileExaminerReport(percentage, performanceDetails.grade, subtopics);
+
+            // Hide action submit bar and show results
+            submitActionBanner.classList.add("hidden");
+            resultsScreen.classList.remove("hidden");
+
+            // Redraw options inside the inline questions list to show correct/incorrect markers and worked solutions
+            questions.forEach((_, idx) => {
+                renderQuestionOptions(idx);
+                document.getElementById(`worked-solution-${idx}`).classList.remove("hidden");
+            });
+
+            // Adjust navigation grid items
+            updateNavigatorStylesForResults();
+
+            // Trigger MathJax re-typesetting for final solutions view
+            triggerMathTypeset();
+
+            // Auto scroll to results overview card smoothly
+            resultsScreen.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function compileExaminerReport(percentage, grade, subtopics) {
+            const summaryTextElement = document.getElementById("examiner-summary-text");
+            const strengthsList = document.getElementById("examiner-strengths-list");
+            const improvementsList = document.getElementById("examiner-improvements-list");
+
+            strengthsList.innerHTML = "";
+            improvementsList.innerHTML = "";
+
+            let summary = "";
+            let strengths = [];
+            let improvements = [];
+
+            if (grade === "9") {
+                summary = `Outstanding mastery! Scoring ${percentage}% demonstrates exceptional performance across all circle calculations including exact areas in terms of \\(\\pi\\), wheel revolutions, compound track perimeters, and concentric ring regions.`;
+            } else if (["8", "7"].includes(grade)) {
+                summary = `Excellent result! Achieving Grade ${grade} reflects strong geometric reasoning when calculating semicircle perimeters, annulus ring areas, and wheel revolution distances.`;
+            } else if (["6", "5"].includes(grade)) {
+                summary = `A solid pass! Achieving Grade ${grade} demonstrates good core competency in standard circle area \\(\\pi r^2\\) and circumference \\(2\\pi r\\) formulas, though composite circular perimeters and exact non-calculator expressions require consolidation.`;
+            } else if (grade === "4") {
+                summary = `You achieved a Grade 4 pass! You showed good confidence with basic circle area and circumference, but found compound track perimeters, wheel revolutions, and ratios of areas more challenging.`;
+            } else if (["3", "2", "1"].includes(grade)) {
+                summary = `Your result indicates gaps in circle formulae. Focus on distinguishing radius from diameter, remembering to add straight diameters to semicircle arcs for perimeter, and practicing wheel revolution conversions.`;
+            } else {
+                summary = `You found this Higher Tier paper challenging. Review basic circle properties, \\(A = \\pi r^2\\), \\(C = \\pi d\\), and practice non-calculator questions with \\(\\pi\\).`;
+            }
+
+            const noncalcPct = subtopics.noncalc.max > 0 ? (subtopics.noncalc.earned / subtopics.noncalc.max) * 100 : 0;
+            const calcPct = subtopics.calc.max > 0 ? (subtopics.calc.earned / subtopics.calc.max) * 100 : 0;
+
+            if (noncalcPct >= 60) {
+                strengths.push("<strong>Exact \\(\\pi\\) Manipulations:</strong> High accuracy when leaving circle areas, semicircle perimeters, and annulus ring regions in terms of \\(\\pi\\) without a calculator.");
+            }
+            if (calcPct >= 75) {
+                strengths.push("<strong>Composite Circular Geometries:</strong> Strong ability to calculate shaded region areas (square vs inscribed circle, concentric ring annulus, and stadium track perimeters).");
+            }
+            if (noncalcPct === 100 && calcPct === 100) {
+                strengths.push("<strong>Flawless Mastery:</strong> Full marks on all 10 Area and Perimeter of Circles questions!");
+            }
+
+            if (strengths.length === 0) {
+                strengths.push("<strong>Exam Completion:</strong> Successfully attempted all 10 questions under timed examination conditions.");
+            }
+
+            if (noncalcPct < 60) {
+                improvements.push("<strong>Semicircle Perimeters:</strong> Always remember to add the straight diameter to the curved arc length: \\(\\text{Perimeter} = \\pi r + 2r\\).");
+            }
+            if (calcPct < 75) {
+                improvements.push("<strong>Wheel Revolutions:</strong> Remember that \\(\\text{Number of Revolutions} = \\frac{\\text{Total Distance}}{\\text{Circumference (}\\pi d\\text{)}}\\). Always convert units to match!");
+            }
+            if (percentage < 60) {
+                improvements.push("<strong>Circumference vs Area Formulas:</strong> Ensure you do not confuse \\(2\\pi r\\) or \\(\\pi d\\) (circumference) with \\(\\pi r^2\\) (area).");
+            }
+
+            if (improvements.length === 0) {
+                improvements.push("<strong>Ready for Advanced Geometry:</strong> Superb work! You are ready for 3D Surface Area, Cones, Spheres, and Cylinders.");
+            }
+
+            summaryTextElement.innerHTML = summary;
+            strengths.forEach(s => {
+                const li = document.createElement("li");
+                li.innerHTML = s;
+                strengthsList.appendChild(li);
+            });
+            improvements.forEach(i => {
+                const li = document.createElement("li");
+                li.innerHTML = i;
+                improvementsList.appendChild(li);
+            });
+
+            triggerMathTypeset();
+        }
+
+        function updateNavigatorStylesForResults() {
+            questions.forEach((q, idx) => {
+                const btn = document.getElementById(`nav-btn-${idx}`);
+                if (!btn) return;
+
+                const ans = answers[idx];
+                const isCorrect = ans === q.correct;
+
+                let btnClass = "w-full py-2 rounded-xl font-extrabold text-[10px] transition-all border flex flex-col items-center justify-center gap-0.5 ";
+
+                if (isCorrect) {
+                    btnClass += "bg-emerald-500 border-emerald-600 text-white";
+                    btn.innerHTML = `<span>Q${q.id}</span><span class="text-[8px] font-bold"><i class="fa-solid fa-check"></i> Correct</span>`;
+                } else {
+                    btnClass += "bg-red-500 border-red-600 text-white";
+                    btn.innerHTML = `<span>Q${q.id}</span><span class="text-[8px] font-bold"><i class="fa-solid fa-xmark"></i> Wrong</span>`;
+                }
+
+                btn.className = btnClass;
+            });
+        }
+
+        submitExamBtn.addEventListener("click", () => {
+            const answeredCount = answers.filter(a => a !== null).length;
+            const modalMessage = document.getElementById("modal-message");
+            if (answeredCount < questions.length) {
+                modalMessage.textContent = `You have only answered ${answeredCount} out of 10 questions. Are you sure you want to finalize your exam now?`;
+            } else {
+                modalMessage.textContent = "You have answered all 10 questions! Submitting now will finalize your grade according to official GCSE boundaries.";
+            }
+            confirmationModal.classList.remove("hidden");
+        });
+
+        modalCancelBtn.addEventListener("click", () => {
+            confirmationModal.classList.add("hidden");
+        });
+
+        modalConfirmBtn.addEventListener("click", () => {
+            confirmationModal.classList.add("hidden");
+            calculateGradesAndDisplay();
+        });
+
+        toggleBoundariesBtn.addEventListener("click", () => {
+            boundariesTable.classList.toggle("hidden");
+            boundariesIcon.classList.toggle("rotate-180");
+        });
+
+        retakeTestBtn.addEventListener("click", () => {
+            answers = Array(questions.length).fill(null);
+            flaggedQuestions = Array(questions.length).fill(false);
+            timeRemaining = 900; // 15 minutes
+            hasSubmitted = false;
+
+            resultsScreen.classList.add("hidden");
+            submitActionBanner.classList.remove("hidden");
+
+            timerBox.className = "flex items-center space-x-2 bg-slate-800 px-4 py-2 rounded-xl border border-slate-700 transition-all duration-300";
+            timerText.className = "font-mono font-bold text-sm md:text-lg text-indigo-400";
+            timerIcon.className = "fa-regular fa-clock text-indigo-400 text-sm md:text-lg";
+
+            examStartTime = new Date();
+            shuffleAndPrepareQuestions();
+            initializeNavigator();
+            renderAllQuestions();
+            startCountdown();
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Initialization on window load
+        window.onload = function() {
+            examStartTime = new Date();
+            shuffleAndPrepareQuestions();
+            initializeNavigator();
+            renderAllQuestions();
+            startCountdown();
+            triggerMathTypeset();
+        };
+    </script>
+</body>
+</html>
